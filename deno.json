@@ -1,0 +1,12 @@
+{
+  "tasks": {
+    "load": "deno run --allow-read --allow-write src/load_conversations.ts",
+    "export:md": "deno run --allow-read --allow-write src/export_markdown.ts",
+    "db:cli": "sqlite3 data/chatgpt.db",
+    "help": "echo 'Available tasks: load, export:md, db:cli'"
+  },
+  "imports": {
+    "zod": "https://deno.land/x/zod@v3.22.4/mod.ts",
+    "sqlite": "https://deno.land/x/sqlite@v3.8.1/mod.ts"
+  }
+} 
