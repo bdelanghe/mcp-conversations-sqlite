@@ -3,7 +3,6 @@
   "dockerFile": "../Dockerfile",
   "workspaceFolder": "/app",
   "forwardPorts": [8000],
-  "overrideCommand": false,
   "customizations": {
     "vscode": {
       "extensions": [
@@ -23,6 +22,5 @@
       }
     }
   },
-  "remoteUser": "vscode",
-  "postCreateCommand": "sudo chown -R vscode:vscode /app"
+  "remoteUser": "vscode"
 } 
