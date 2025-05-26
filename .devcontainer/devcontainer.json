@@ -1,0 +1,29 @@
+{
+  "name": "ChatGPT Conversation Archive Dev",
+  "dockerFile": "../Dockerfile",
+  "workspaceFolder": "/app",
+  "forwardPorts": [8000],
+  "overrideCommand": false,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "denoland.vscode-deno"
+      ],
+      "settings": {
+        "deno.enable": true,
+        "deno.lint": true,
+        "deno.unstable": true,
+        "editor.defaultFormatter": "denoland.vscode-deno",
+        "[typescript]": {
+          "editor.defaultFormatter": "denoland.vscode-deno"
+        },
+        "[javascript]": {
+          "editor.defaultFormatter": "denoland.vscode-deno"
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "initializeCommand": "sudo apk add --no-cache shadow && sudo groupadd vscode && sudo useradd -ms /bin/sh -g vscode vscode && sudo usermod -aG vscode vscode && echo 'vscode ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/vscode && sudo chmod 0440 /etc/sudoers.d/vscode",
+  "postCreateCommand": "sudo mkdir -p /app/data && sudo chown -R vscode:vscode /app && sudo chmod -R 777 /app/data"
+} 
