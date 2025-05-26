@@ -24,6 +24,5 @@
     }
   },
   "remoteUser": "vscode",
-  "initializeCommand": "sudo apk add --no-cache shadow && sudo groupadd vscode && sudo useradd -ms /bin/sh -g vscode vscode && sudo usermod -aG vscode vscode && echo 'vscode ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/vscode && sudo chmod 0440 /etc/sudoers.d/vscode",
-  "postCreateCommand": "sudo mkdir -p /app/data && sudo chown -R vscode:vscode /app && sudo chmod -R 777 /app/data"
+  "postCreateCommand": "sudo chown -R vscode:vscode /app"
 } 
