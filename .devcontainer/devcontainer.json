@@ -1,8 +1,9 @@
 {
-  "name": "ChatGPT Conversation Archive Dev",
-  "dockerFile": "../Dockerfile",
+  "name": "ChatGPT Archive (Compose)",
+  "dockerComposeFile": "../docker-compose.yaml",
+  "service": "conversations",
   "workspaceFolder": "/app",
-  "forwardPorts": [8000],
+  "remoteUser": "deno",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -21,6 +22,5 @@
         }
       }
     }
-  },
-  "remoteUser": "deno"
+  }
 } 
