@@ -1,8 +1,11 @@
 {
-  "name": "ChatGPT Archive (Compose)",
-  "dockerComposeFile": "../docker-compose.yaml",
-  "service": "conversations",
+  "name": "mcp-conversations-sqlite",
+  "image": "denoland/deno:1.43.5",
   "workspaceFolder": "/app",
+  "features": {
+    "ghcr.io/devcontainers/features/sqlite:1": {}
+  },
+  "postCreateCommand": "deno task help",
   "remoteUser": "deno",
   "customizations": {
     "vscode": {
