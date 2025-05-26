@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  conversations:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp/conversations
+    volumes:
+      - ./data:/app/data        # SQLite DB and exports
+      - ./src:/app/src          # Deno scripts
+      - ./conversations.json:/app/conversations.json:ro
+    working_dir: /app
+    command: deno task help 
