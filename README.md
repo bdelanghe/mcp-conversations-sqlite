@@ -17,3 +17,36 @@ Create a structured, type-safe local processing pipeline for exported ChatGPT co
 - Schema: Zod
 - DB: SQLite (via `deno-sqlite`)
 - Optional tooling: DuckDB, Datasette 
+
+## Development Environment
+
+This project uses Docker and Deno for a consistent development environment.
+
+1.  **Ensure Docker is running.**
+2.  **Build the Docker image:**
+    ```bash
+    docker build -t chatgpt-conversation-archive .
+    ```
+3.  **Run an interactive container:**
+    ```bash
+    docker run -it --rm --name chatgpt-dev -v "$(pwd):/app" chatgpt-conversation-archive sh
+    ```
+    This will drop you into a shell inside the container at the `/app` directory, which is your mounted project root.
+
+Inside the container, you can use Deno tasks defined in `deno.json` (e.g., `deno task load`).
+
+## Next Steps
+
+1.  **Implement `src/load_conversations.ts`:**
+    *   Read `conversations.json`.
+    *   Validate data against `ConversationsJsonSchema` from `src/schema/conversation.ts`.
+    *   Transform and insert data into the SQLite database (`data/chatgpt.db`).
+        *   Define table schemas for conversations, messages, authors, etc.
+2.  **Implement `src/export_markdown.ts`:**
+    *   Query the SQLite database for conversations.
+    *   Allow filtering (e.g., by date, by search term).
+    *   Format selected conversations into Markdown files.
+3.  **(Optional) Implement JSONL export:**
+    *   Create a script to export conversation data (or specific message sequences) into `.jsonl` format for LLM fine-tuning or evaluation.
+4.  **Testing:**
+    *   Add unit and integration tests for parsing, database operations, and export functionalities.
