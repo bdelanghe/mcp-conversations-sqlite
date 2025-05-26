@@ -11,4 +11,4 @@ services:
       - ./src:/app/src          # Deno scripts
       - ./conversations.json:/app/conversations.json:ro
     working_dir: /app
-    command: deno task help 
+    command: sleep infinity 
