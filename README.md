@@ -50,3 +50,8 @@ Inside the container, you can use Deno tasks defined in `deno.json` (e.g., `deno
     *   Create a script to export conversation data (or specific message sequences) into `.jsonl` format for LLM fine-tuning or evaluation.
 4.  **Testing:**
     *   Add unit and integration tests for parsing, database operations, and export functionalities.
+
+## Future Considerations
+
+- **Local LLM Experimentation:** If the project extends to local LLM fine-tuning or evaluation using the exported data, Docker Model Runner could be a useful tool for managing and running models locally.
+- **AI Agent Integration:** Should the processed conversation archive become a resource for an interactive AI agent, the Model Context Protocol (MCP) and Docker's MCP Toolkit might offer a standardized way to expose data and functionalities.
