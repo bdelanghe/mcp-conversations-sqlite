@@ -1,5 +1,4 @@
 {
-  "name": "Deno Base Diagnostic",
-  "image": "denoland/deno:1.43.5",
-  "remoteUser": "deno"
+  "name": "Deno Base Diagnostic - Root Install Attempt",
+  "image": "denoland/deno:1.43.5"
 } 
