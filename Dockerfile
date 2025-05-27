@@ -1,4 +1,5 @@
-FROM debian@sha256:90522eeb7e5923ee2b871c639059537b30521272f10ca86fdbbbb2b75a8c40cd
+# debian:bookworm-slim (linux/amd64) pinned for provenance
+FROM debian@sha256:364d3f277f79b11fafee2f44e8198054486583d3392e2472eb656d5c780156f5
 
 # Install only what's required to install Deno
 RUN apt-get update && apt-get install -y --no-install-recommends \

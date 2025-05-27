@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  app:
+    image: my-deno-app:latest
+    read_only: true
+    tmpfs:
+      - /tmp
+    # If your Deno application needs to write to other specific paths,
+    # you can mount them as tmpfs or volumes as well.
+    # For example:
+    # tmpfs:
+    #   - /app/data # If your app writes data here
+    ports:
+      - "8000:8000" # Assuming your Deno app listens on port 8000
+    # You might need to adjust the command if your app needs specific arguments
+    # The default CMD from the Dockerfile is ["deno", "task", "help"]
+    # command: ["deno", "task", "start"] # Example to run a 'start' task 
