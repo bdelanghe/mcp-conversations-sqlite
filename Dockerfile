@@ -1,8 +1,8 @@
-FROM debian@sha256:<REPLACE_WITH_ACTUAL_DIGEST>
+FROM debian:stable-20250520-slim
 
 # Install dependencies for Deno and add non-root user
 RUN apt-get update && \
-    apt-get install -y curl ca-certificates && \
+    apt-get install -y curl ca-certificates unzip && \
     useradd -m deno && \
     curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh && \
     ln -s /usr/local/bin/deno /usr/bin/deno && \
