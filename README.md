@@ -35,6 +35,21 @@ This project uses Docker and Deno for a consistent development environment.
 
 Inside the container, you can use Deno tasks defined in `deno.json` (e.g., `deno task load`).
 
+## Docker & Devcontainer Improvements
+
+- The Dockerfile now uses a pinned Debian slim base image for security and reproducibility. Replace `<REPLACE_WITH_ACTUAL_DIGEST>` with the real digest from Docker Hub.
+- Deno is installed manually for full control over the runtime version.
+- The container runs as a non-root user (`deno`) for improved security.
+- A basic HEALTHCHECK is included to help orchestrators monitor container health.
+- The devcontainer is now configured to build from the Dockerfile, ensuring your development and production environments match.
+
+To update the digest, run:
+```sh
+docker pull debian:stable-20250520-slim
+docker inspect --format='{{index .RepoDigests 0}}' debian:stable-20250520-slim
+```
+And replace `<REPLACE_WITH_ACTUAL_DIGEST>` in the Dockerfile.
+
 ## Next Steps
 
 1.  **Implement `src/load_conversations.ts`:**
