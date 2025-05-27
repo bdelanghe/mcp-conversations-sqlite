@@ -1,8 +1,6 @@
 {
   "name": "Deno Diagnostic - No SSH Forwarding",
-  "build": {
-    "dockerfile": "../Dockerfile"
-  },
+  "image": "my-deno-app:latest",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {}
   },
