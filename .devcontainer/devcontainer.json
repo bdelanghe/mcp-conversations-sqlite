@@ -6,5 +6,11 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "forwardPorts": [],
-  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "${localEnv:SSH_AUTH_SOCK}"
+  },
+  "mounts": [
+    "source=${localEnv:SSH_AUTH_SOCK},target=${localEnv:SSH_AUTH_SOCK},type=bind,consistency=cached"
+  ]
 } 
