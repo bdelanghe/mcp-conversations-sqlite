@@ -1,4 +1,10 @@
 {
-  "name": "Deno Base Diagnostic - Root Install Attempt",
-  "image": "denoland/deno:1.43.5"
+  "name": "Deno Diagnostic - No SSH Forwarding",
+  "image": "denoland/deno:1.43.5",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}"
 } 
