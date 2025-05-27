@@ -1,6 +1,6 @@
-FROM debian:stable-20250520-slim
+FROM debian:bookworm-slim
 
-# Install dependencies for Deno and add non-root user
+# Install only what's required to install Deno
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
