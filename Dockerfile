@@ -1,4 +1,4 @@
-FROM denoland/deno:1.43.5
+FROM denoland/deno:1.43.5-alpine
 
 WORKDIR /app
 
