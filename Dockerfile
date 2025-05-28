@@ -1,4 +1,4 @@
-FROM cgr.dev/chainguard/deno:latest
+FROM denoland/deno:alpine
 
 WORKDIR /app
 
