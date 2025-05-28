@@ -1,6 +1,6 @@
 {
-  "name": "Deno Diagnostic - No SSH Forwarding",
-  "image": "my-deno-app:latest",
+  "name": "Deno Diagnostic - Hardened",
+  "image": "applerome/my-deno-app:latest@sha256:557e7d89d24870195e217757085aa9990a7355cc7b7b42534f99d70ab75e388b",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {}
   },
