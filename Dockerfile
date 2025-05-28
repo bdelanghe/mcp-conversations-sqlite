@@ -1,5 +1,7 @@
 FROM denoland/deno:alpine
 
+RUN apk add --no-cache bash
+
 WORKDIR /app
 
 COPY deno.json ./
