@@ -1,6 +1,6 @@
 {
   "name": "Deno Diagnostic - Hardened",
-  "image": "ghcr.io/applerome/my-deno-app@sha256:557e7d89d24870195e217757085aa9990a7355cc7b7b42534f99d70ab75e388b",
+  "image": "quickview applerome/my-deno-app:latest",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {}
   },
