@@ -3,7 +3,7 @@
 **Goal:**  
 Create a structured, type-safe local processing pipeline for exported ChatGPT conversations using Deno, Zod, and SQLite. The system parses `conversations.json`, stores it in a SQLite database, and supports Markdown/JSONL/CSV exports for journaling, auditing, and workflow introspection (e.g. in Obsidian).
 
-**Features:**
+**Planned features (not implemented yet):**
 - Zod-based schema validation for all data
 - SQLite-backed storage using `deno-sqlite`
 - CLI scripts for:
@@ -37,18 +37,8 @@ Inside the container, you can use Deno tasks defined in `deno.json` (e.g., `deno
 
 ## Docker & Devcontainer Improvements
 
-- The Dockerfile now uses a pinned Debian slim base image for security and reproducibility. Replace `<REPLACE_WITH_ACTUAL_DIGEST>` with the real digest from Docker Hub.
-- Deno is installed manually for full control over the runtime version.
 - The container runs as a non-root user (`deno`) for improved security.
 - A basic HEALTHCHECK is included to help orchestrators monitor container health.
-- The devcontainer is now configured to build from the Dockerfile, ensuring your development and production environments match.
-
-To update the digest, run:
-```sh
-docker pull debian:stable-20250520-slim
-docker inspect --format='{{index .RepoDigests 0}}' debian:stable-20250520-slim
-```
-And replace `<REPLACE_WITH_ACTUAL_DIGEST>` in the Dockerfile.
 
 ## Next Steps
 
