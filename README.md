@@ -1,7 +1,9 @@
 # Project: chatgpt-conversation-archive
 
+An unfinished conversation archive. The Zod schema exists; the load and export scripts are placeholders. There is no MCP server here, despite the repository name.
+
 **Goal:**  
-Create a structured, type-safe local processing pipeline for exported ChatGPT conversations using Deno, Zod, and SQLite. The system parses `conversations.json`, stores it in a SQLite database, and supports Markdown/JSONL/CSV exports for journaling, auditing, and workflow introspection (e.g. in Obsidian).
+A local pipeline for exported ChatGPT conversations using Deno, Zod, and SQLite: read `conversations.json`, store it in a SQLite database, and export Markdown, JSONL or CSV.
 
 **Planned features (not implemented yet):**
 - Zod-based schema validation for all data
